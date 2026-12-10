@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Smashverse</title><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="color-scheme" content="light" />
+<script>
+  /* Restore the signed-in user's saved appearance before first paint (no flash). Logged-out visitors always get the default look. */
+  try {
+    var id = localStorage.getItem('token') && localStorage.getItem('activeUser');
+    var p = id ? JSON.parse(localStorage.getItem('prefs:' + id) || '{}') : {};
+    var h = document.documentElement;
+    h.setAttribute('data-theme', p.dark ? 'dark' : 'light');
+    if (p.court) h.setAttribute('data-palette', 'court');
+    if (p.feather) { h.setAttribute('data-palette', 'feather'); h.setAttribute('data-theme', 'light'); }
+    if (p.night) { h.setAttribute('data-palette', 'night'); h.setAttribute('data-theme', 'dark'); }
+    if (p.obsidian) { h.setAttribute('data-palette', 'obsidian'); h.setAttribute('data-theme', 'dark'); }
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<meta name="theme-color" content="#0369a1" />  <script type="module" crossorigin src="/assets/index-DIWTqLM-.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DUwC1qDt.css">
+</head>
+<body><div id="root"></div></body></html>

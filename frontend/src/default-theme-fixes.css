@@ -1,0 +1,2 @@
+/* Default (blue, light) theme only: the fixture summary numbers were white on a white chip. */
+html[data-theme="light"]:not([data-palette]) .fx-chips .chip b{color:var(--ink)}
