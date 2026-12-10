@@ -4,11 +4,12 @@ import Ic from './Ic.jsx';
 // Generic accessible dialog: focus moves in, Tab is trapped, Esc / backdrop / ✕ close it, page scroll is locked.
 export default function Modal({ title, onClose, children, wide }) {
   const box = useRef(null);
+  const close = useRef(onClose); close.current = onClose; // keep the latest handler without re-running the effect (it moves focus, so re-running on every keystroke stole focus from inputs)
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
     box.current?.querySelector('.modal-x')?.focus();
     const onKey = (e) => {
-      if (e.key === 'Escape') { e.stopPropagation(); onClose(); return; }
+      if (e.key === 'Escape') { e.stopPropagation(); close.current(); return; }
       if (e.key !== 'Tab') return;
       const els = [...box.current.querySelectorAll('button:not(:disabled),input,select,[href],[tabindex="0"]')].filter((x) => x.offsetParent !== null);
       if (!els.length) return;
@@ -18,7 +19,7 @@ export default function Modal({ title, onClose, children, wide }) {
     };
     document.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey); };
-  }, [onClose]);
+  }, []);
   return (
     <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal" style={wide ? { width: 'min(900px,100%)' } : null} role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={box}>
